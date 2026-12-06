@@ -13,6 +13,8 @@ if($_SESSION["rol"] != "usuario"){
 
 require_once "../conexion.php";
 
+require_once "../includes/navbar.php";
+
 $sql = "SELECT * FROM beneficio WHERE estado = 1 ORDER BY idbeneficio";
 
 $stmt = $conex->prepare($sql);
@@ -26,6 +28,7 @@ $resultado = $stmt->get_result();
 <head>
 <meta charset="UTF-8">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/sistema-beneficios/assets/sass/main.css">
 <title>Beneficios Disponibles</title>
 </head>
 
@@ -34,6 +37,10 @@ $resultado = $stmt->get_result();
 <div class="container mt-5">
 
     <h2>Beneficios Disponibles</h2>
+
+    <section class="contenedor-tabla">
+
+    
 
     <table class="table table-striped">
 
@@ -81,14 +88,12 @@ $resultado = $stmt->get_result();
         </tbody>
 
     </table>
-     <div class="col-11 d-flex justify-content-end">
-
+<div class="d-flex justify-content-start m-2">
     <a href="index.php" class="btn btn-primary">Volver</a>
-
-  </div>
-
+</div>
+</section>
     </div>
-
+<?php require_once __DIR__ . "/../includes/footer/footer.php"; ?>
 </body>
 
 </html>

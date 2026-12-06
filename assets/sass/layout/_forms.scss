@@ -1,0 +1,54 @@
+.contenedor-formulario{
+    width: 90%;
+    max-width: 750px;
+
+    margin: 40px auto;
+    padding: 30px;
+
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgb(0, 0, 0, 0.15); 
+
+    h2{
+        text-align: center;
+        margin-bottom: 25px;
+    }
+}
+
+.contenedor-login{
+    width: 90%;
+    max-width: 480px;
+
+    margin: 50px auto;
+    padding: 35px;
+
+    background-color: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(10px);
+    
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.20);
+
+    h3 {
+        color: #243449;
+        font-weight: bold;
+        margin-bottom: 30px;
+    }
+
+    label {
+        color: #243449;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+
+    h2{
+        text-align: center;
+        margin-bottom: 25px;
+        color: white;
+    }
+
+        .form-control {
+        padding: 11px;
+        border-radius: 8px;
+    }
+}

@@ -14,8 +14,12 @@ if($_SESSION["rol"] != "admin"){
 }
 
 require_once "../conexion.php";
+
+require_once "../includes/navbar.php";
 $sql="select * from usuarios order by idusuario";
+
 $stmt=$conex->prepare($sql);
+
 if($stmt->execute()){
   $resultado=$stmt->get_result();
 
@@ -30,6 +34,7 @@ if($stmt->execute()){
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="/sistema-beneficios/assets/sass/main.css">
     <title>Inicio</title>
 </head>
 <body>
@@ -42,7 +47,7 @@ if($stmt->execute()){
   </div>
   
 
-  <section>
+  <section class="contenedor-tabla">
 
 <table class="table table-striped">
   <thead>
@@ -101,18 +106,12 @@ if($stmt->execute()){
 
   </tbody>
 </table>
-  <div class="col-11 d-flex justify-content-end">
-
-    <a href="../admin/inicio_admin.php" class="btn btn-primary">Volver</a>
-
-  </div>
 
    
   </section>
   
 
-
-   
+<?php require_once __DIR__ . "/../includes/footer/footer.php"; ?>   
    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
 </body>

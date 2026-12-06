@@ -16,6 +16,8 @@ if($_SESSION["rol"]!="admin"){
 
 require_once "../conexion.php";
 
+require_once "../includes/navbar.php";
+
 if (!isset($_POST["idusuario"])) {
     die("Usuario no encontrado.");
 }
@@ -43,8 +45,11 @@ $fila = $resultado->fetch_assoc();
 <head>
 <meta charset="UTF-8">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/sistema-beneficios/assets/sass/main.css">
 <title>Detalle Usuario</title>
 </head>
+
+
 
 <body>
 
@@ -81,5 +86,6 @@ $fila = $resultado->fetch_assoc();
 
 </div>
 
+<?php require_once __DIR__ . "/../includes/footer/footer.php"; ?>
 </body>
 </html>

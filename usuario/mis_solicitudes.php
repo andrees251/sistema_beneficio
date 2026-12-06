@@ -13,6 +13,7 @@ if($_SESSION["rol"] != "usuario"){
 
 require_once "../conexion.php";
 
+require_once "../includes/navbar.php";
 
 $idusuario = $_SESSION["idusuario"];
 
@@ -35,6 +36,7 @@ $resultado = $stmt->get_result();
 <title>Mis Solicitudes</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/sistema-beneficios/assets/sass/main.css">
 
 </head>
 
@@ -43,6 +45,10 @@ $resultado = $stmt->get_result();
 <div class="container mt-5">
 
 <h2 class="mb-4">Mis Solicitudes</h2>
+
+<section class="contenedor-tabla">
+
+
 
 <table class="table table-hover">
 
@@ -109,12 +115,15 @@ switch($fila["estado"]){
 
 </table>
 
-<a href="index.php" class="btn btn-primary">
-    Volver
-</a>
 
+<div class="d-flex justify-content-start m-2">
+    <a href="index.php" class="btn btn-primary">Volver</a>
 </div>
 
+</section>
+
+</div>
+<?php require_once __DIR__ . "/../includes/footer/footer.php"; ?>
 </body>
 
 </html>

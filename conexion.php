@@ -1,7 +1,7 @@
 <?php
 $host = "localhost";
 $usuario = "root";
-$pass = "";
+$pass = "andres12345#";
 $bd = "sistema_gestion"; 
 
 

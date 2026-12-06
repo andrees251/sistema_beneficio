@@ -1,0 +1,120 @@
+@use "../abstract/variables" as v;
+
+.panel-administrador {
+    padding-top: 45px;
+    padding-bottom: 30px;
+}
+
+.bienvenida-admin {
+    background-color: #FFFFFF;
+    border: 1px solid #D9DEE8;
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 45px;
+
+    h1 {
+        color: v.$color-navbar;
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin: 12px 0;
+    }
+
+    p {
+        color: #59636D;
+        font-size: 1.05rem;
+        margin: 0;
+    }
+}
+
+.etiqueta-admin {
+    color: #59636D;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.encabezado-admin {
+    margin-bottom: 25px;
+
+    h2 {
+        color: v.$color-navbar;
+        font-size: 1.6rem;
+        font-weight: 800;
+    }
+
+    p {
+        color: #59636D;
+    }
+}
+
+
+.tarjeta-admin {
+    background-color: #FFFFFF;
+    border: 1px solid #D9DEE8;
+    border-radius: 13px;
+    padding: 25px;
+    height: 100%;
+    box-shadow: 0 4px 15px rgba(11, 19, 43, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(11, 19, 43, 0.10);
+    }
+
+    p {
+        color: #59636D;
+        margin: 18px 0 8px;
+    }
+
+    h3 {
+        color: v.$color-navbar;
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin: 0;
+    }
+}
+
+.icono-admin {
+    display: inline-block;
+    background-color: #E8ECF3;
+    color: v.$color-navbar;
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+
+.informacion-admin {
+    margin-top: 45px;
+}
+
+.panel-informacion-admin {
+    background-color: v.$color-navbar;
+    border-radius: 13px;
+    padding: 30px;
+
+    h2 {
+        color: #FFFFFF;
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: #D0D5DF;
+        line-height: 1.7;
+        margin-bottom: 8px;
+    }
+}
+
+@media (max-width: 576px) {
+    .bienvenida-admin {
+        padding: 25px;
+
+        h1 {
+            font-size: 1.7rem;
+        }
+    }
+}

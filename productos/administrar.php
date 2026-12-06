@@ -21,6 +21,8 @@ $idbeneficio = $_POST["idbeneficio"];
 
 require_once "../conexion.php";
 
+require_once "../includes/navbar.php";
+
 $sql = "SELECT productos.idproductos, productos.nombre_prod, beneficio_producto.cantidad FROM beneficio_producto INNER JOIN productos ON beneficio_producto.idproductos = productos.idproductos WHERE beneficio_producto.idbeneficio = ?";
 
 $stmt = $conex->prepare($sql);
@@ -37,54 +39,58 @@ $resultado = $stmt->get_result();
 <head>
 <meta charset="UTF-8">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/sistema-beneficios/assets/sass/main.css">
 <title>Administrar Productos</title>
 </head>
 
 <body>
 
 <div class="container mt-5">
+    <section>
 
-    <table class="table table-striped">
-        <thead>
-            <tr>
-            <th scope="col">Producto</th>
-            <th scope="col">Cantidad</th>
-            <th scope="col">Acción</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php
+    
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                <th scope="col">Producto</th>
+                <th scope="col">Cantidad</th>
+                <th scope="col">Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php
 
-            
-
-            while($fila=$resultado->fetch_assoc()){?>
-
-            <tr>
                 
-                <td><?php echo $fila["nombre_prod"];?></td>
-                <td><?php echo $fila["cantidad"];?></td>
-                <td>
-                    <form action="eliminar.php" method="post">
 
-                        <input type="hidden" name="idbeneficio" value="<?php echo $idbeneficio; ?>">
+                while($fila=$resultado->fetch_assoc()){?>
 
-                        <input type="hidden" name="idproductos" value="<?php echo $fila["idproductos"]; ?>">
+                <tr>
+                    
+                    <td><?php echo $fila["nombre_prod"];?></td>
+                    <td><?php echo $fila["cantidad"];?></td>
+                    <td>
+                        <form action="eliminar.php" method="post">
 
-                        <button class="btn btn-danger">Eliminar</button>
+                            <input type="hidden" name="idbeneficio" value="<?php echo $idbeneficio; ?>">
 
-                    </form>
-                </td>
+                            <input type="hidden" name="idproductos" value="<?php echo $fila["idproductos"]; ?>">
 
-            </tr>
+                            <button class="btn btn-danger">Eliminar</button>
 
-            <?php
+                        </form>
+                    </td>
 
-                }
-            ?>
+                </tr>
 
-        </tbody>
+                <?php
 
-    </table>
+                    }
+                ?>
+
+            </tbody>
+
+        </table>
+    </section>    
     <div class="">
         <form action="agregar.php" method="post">
 
@@ -105,6 +111,7 @@ $resultado = $stmt->get_result();
 
 </div>
 
+<?php require_once __DIR__ . "/../includes/footer/footer.php"; ?>
 
 </body>
 </html>

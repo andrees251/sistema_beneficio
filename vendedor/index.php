@@ -1,13 +1,14 @@
+
 <?php
 
 session_start();
 
-if(!isset($_SESSION["idusuario"])){
+if (!isset($_SESSION["idusuario"])) {
     header("Location: ../login/login.php");
     exit;
 }
 
-if($_SESSION["rol"] != "vendedor"){
+if ($_SESSION["rol"] != "vendedor") {
     header("Location: ../login/login.php");
     exit;
 }
@@ -18,33 +19,82 @@ if($_SESSION["rol"] != "vendedor"){
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Panel de Vendedor</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/sistema-beneficios/assets/sass/main.css">
 </head>
-<body class="bg-light">
 
-<div class="container mt-5">
+<body>
 
-    <h1 class="text-center mb-5">
-        Panel de Vendedor
-    </h1>
+<?php require_once "../includes/navbar.php"; ?>
 
-    <h5 class="text-center mb-4">Bienvenido,<?php echo $_SESSION["nombre"] . " " . $_SESSION["apellido"]; ?></h5>
+<main class="panel-vendedor">
 
-    <div class="row g-4">
+    <section class="bienvenida-vendedor">
 
-        <div class="col-md-4">
+        <h1>Panel de Vendedor</h1>
 
-            <div class="card shadow">
+        <h4>
+            ¡Bienvenido,
+            <?php
+            echo htmlspecialchars($_SESSION["nombre"] . " " . $_SESSION["apellido"]);
+            ?>!
+        </h4>
 
-                <div class="card-body text-center">
+        <p>
+            Desde este espacio podés gestionar tus ventas y registrar nuevas operaciones.
+        </p>
 
-                    <h4>Mis Ventas</h4>
+    </section>
 
-                    <p>Listar mis ventas.</p>
+    <section class="acciones-vendedor">
 
-                    <a href="mis_ventas.php" class="btn btn-success">Ir</a>
+        <h2>Gestión de ventas</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <div class="card tarjeta-vendedor h-100">
+
+                    <div class="card-body">
+
+                        <h3>Mis ventas</h3>
+
+                        <p>
+                            Consultá el listado de ventas que realizaste y revisá sus detalles.
+                        </p>
+
+                        <a href="mis_ventas.php" class="btn btn-vendedor">
+                            Ver mis ventas
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card tarjeta-vendedor h-100">
+
+                    <div class="card-body">
+
+                        <h3>Nueva venta</h3>
+
+                        <p>
+                            Registrá una nueva venta y gestioná los productos correspondientes.
+                        </p>
+
+                        <a href="../ventas/nueva_venta.php" class="btn btn-vendedor">
+                            Registrar venta
+                        </a>
+
+                    </div>
 
                 </div>
 
@@ -52,45 +102,24 @@ if($_SESSION["rol"] != "vendedor"){
 
         </div>
 
-        <div class="col-md-4">
+    </section>
 
-            <div class="card shadow">
+    <section class="informacion-vendedor">
 
-                <div class="card-body text-center">
+        <h3>Tu espacio de trabajo</h3>
 
-                    <h4>Nueva Venta</h4>
+        <p>
+            Recordá mantener actualizada la información de las ventas
+            que realizás para facilitar su seguimiento y administración.
+        </p>
 
-                    <p>Crear una nueva venta.</p>
+    </section>
 
-                    <a href="../ventas/nueva_venta.php" class="btn btn-warning">Ir</a>
+</main>
 
-                </div>
+<?php require_once __DIR__ . "/../includes/footer/footer.php"; ?>
 
-            </div>
-
-        </div>
-
-        <div class="col-md-4">
-
-            <div class="card shadow">
-
-                <div class="card-body text-center">
-
-                    <h4>Cerrar sesión</h4>
-
-                    <p>Salir del sistema.</p>
-
-                    <a href="../login/cerrar_sesion.php" class="btn btn-danger">Salir</a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

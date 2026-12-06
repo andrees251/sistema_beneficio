@@ -16,6 +16,8 @@ if($_SESSION["rol"] != "admin"){
 
 require_once "../conexion.php";
 
+require_once "../includes/navbar.php";
+
 if (!isset($_POST["idusuario"])) {
     die("Usuario no encontrado.");
 }
@@ -43,6 +45,7 @@ $fila = $resultado->fetch_assoc();
     <meta charset="UTF-8">
     <title>Editar Usuario</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/sistema-beneficios/assets/sass/main.css">
 </head>
 <body>
 
@@ -50,57 +53,62 @@ $fila = $resultado->fetch_assoc();
 
 <h2>Editar Usuario</h2>
 
-<form action="actualizar_usuario.php" method="post">
+<section class="contenedor-formulario">
 
-    <input type="hidden" name="idusuario" value="<?php echo $fila["idusuario"]; ?>">
 
-    <div class="mb-3">
-        <label>Nombre</label>
-        <input
-            type="text" name="nombre" class="form-control" value="<?php echo $fila["nombre"]; ?>">
-    </div>
+    <form action="actualizar_usuario.php" method="post">
 
-    <div class="mb-3">
-        <label>Apellido</label>
-        <input
-            type="text" name="apellido" class="form-control" value="<?php echo $fila["apellido"]; ?>">
-    </div>
+        <input type="hidden" name="idusuario" value="<?php echo $fila["idusuario"]; ?>">
 
-    <div class="mb-3">
-        <label>Dni</label>
-        <input
-            type="text" name="dni" class="form-control" value="<?php echo $fila["dni"]; ?>">
-    </div>
+        <div class="mb-3">
+            <label>Nombre</label>
+            <input
+                type="text" name="nombre" class="form-control" value="<?php echo $fila["nombre"]; ?>">
+        </div>
 
-    <div class="mb-3">
-        <label>Email</label>
-        <input
-            type="email" name="email" class="form-control" value="<?php echo $fila["email"]; ?>">
-    </div>
+        <div class="mb-3">
+            <label>Apellido</label>
+            <input
+                type="text" name="apellido" class="form-control" value="<?php echo $fila["apellido"]; ?>">
+        </div>
 
-    <div class="mb-3">
-        <label>Direccion</label>
-        <input
-            type="text" name="direccion" class="form-control" value="<?php echo $fila["direccion"]; ?>">
-    </div>
+        <div class="mb-3">
+            <label>Dni</label>
+            <input
+                type="text" name="dni" class="form-control" value="<?php echo $fila["dni"]; ?>">
+        </div>
 
-    <label>Rol</label>
-    <select name="rol" class="form-select">
-        <option value="usuario">Usuario</option>
+        <div class="mb-3">
+            <label>Email</label>
+            <input
+                type="email" name="email" class="form-control" value="<?php echo $fila["email"]; ?>">
+        </div>
 
-        <option value="vendedor">Vendedor</option>
+        <div class="mb-3">
+            <label>Direccion</label>
+            <input
+                type="text" name="direccion" class="form-control" value="<?php echo $fila["direccion"]; ?>">
+        </div>
 
-        <option value="admin">Administrador</option>
+        <label>Rol</label>
+        <select name="rol" class="form-select">
+            <option value="usuario">Usuario</option>
 
-    </select>
+            <option value="vendedor">Vendedor</option>
 
-    <button class="btn btn-success mt-3"> Guardar Cambios </button>
+            <option value="admin">Administrador</option>
 
-    <a href="gestionar_usuarios.php" class="btn btn-secondary mt-3"> Cancelar </a>
+        </select>
 
-</form>
+        <button class="btn btn-success mt-3"> Guardar Cambios </button>
 
+        <a href="gestionar_usuarios.php" class="btn btn-secondary mt-3"> Cancelar </a>
+
+    </form>
+
+</section>
 </div>
 
+<?php require_once __DIR__ . "/../includes/footer/footer.php"; ?>
 </body>
 </html>

@@ -1,0 +1,546 @@
+@use "../abstract/variables" as v;
+
+body.pagina-inicio {
+    background-color: #F2F4EB;
+    color: v.$color-navbar;
+}
+
+.inicio-principal {
+    padding-top: 65px;
+    padding-bottom: 65px;
+
+    h1 {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 800;
+        line-height: 1.1;
+        color: v.$color-navbar;
+        margin-bottom: 25px;
+    }
+
+    .texto-presentacion {
+        max-width: 550px;
+        font-size: 1.2rem;
+        line-height: 1.7;
+        color: #59636D;
+        margin-bottom: 30px;
+    }
+}
+
+// Botones de la presentación
+.btn-inicio {
+    background-color: v.$color-navbar;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+
+    &:hover {
+        background-color: #2e417a;
+        color: white;
+    }
+}
+
+.btn-inicio-secundario {
+    background-color: white;
+    color: v.$color-navbar;
+    border: 1px solid #ddd;
+    padding: 13px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+
+    &:hover {
+        background-color: #868fab;
+        color: v.$color-navbar;
+    }
+}
+
+.panel-como-funciona {
+    background-color: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e2e5dc;
+    box-shadow: 0 5px 20px rgba(11, 19, 43, 0.08);
+
+    h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: v.$color-navbar;
+        margin-bottom: 25px;
+    }
+}
+
+.paso-inicio {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 22px;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+
+    h3 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: v.$color-navbar;
+        margin-bottom: 5px;
+    }
+
+    p {
+        color: #68727b;
+        margin: 0;
+        line-height: 1.5;
+    }
+}
+
+.numero-paso {
+    min-width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: v.$color-navbar;
+    color: #fff;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+.estadisticas-inicio {
+    padding-bottom: 65px;
+}
+
+.tarjeta-estadistica {
+    background-color: v.$color-navbar;
+    color: white;
+    border-radius: 15px;
+    padding: 35px 20px;
+    text-align: center;
+    height: 100%;
+
+    h2 {
+        color: #fff;
+        font-size: 2.8rem;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
+
+    p {
+        margin: 0;
+        font-size: 1rem;
+    }
+}
+
+.seccion-beneficios {
+    padding-top: 30px;
+    padding-bottom: 75px;
+}
+
+.encabezado-seccion {
+    text-align: center;
+    margin-bottom: 40px;
+
+    h2 {
+        color: v.$color-navbar;
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    p {
+        color: #59636D;
+        font-size: 1.05rem;
+    }
+}
+
+.tarjeta-beneficio {
+    background-color: #FFFFFF;
+    border: 1px solid #D9DEE8;
+    border-radius: 15px;
+    padding: 28px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 18px rgba(11, 19, 43, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(11, 19, 43, 0.12);
+    }
+
+    h3 {
+        color: v.$color-navbar;
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+}
+
+.descripcion-beneficio {
+    color: #59636D;
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+.fechas-beneficio {
+    border-top: 1px solid #D9DEE8;
+    padding-top: 15px;
+    margin-top: 15px;
+
+    p {
+        color: #59636D;
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+    }
+}
+
+.btn-beneficio {
+    display: block;
+    text-align: center;
+    background-color: v.$color-navbar;
+    color: white;
+    padding: 11px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-top: 15px;
+
+    &:hover {
+        background-color: #1C2B4A;
+        color: white;
+    }
+}
+
+.sin-beneficios {
+    text-align: center;
+    color: #59636D;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+// Página pública de detalles
+.detalle-publico {
+    max-width: 950px;
+    padding-top: 45px;
+    padding-bottom: 70px;
+}
+
+.volver-beneficios {
+    display: inline-block;
+    color: v.$color-navbar;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 20px;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.panel-detalle-publico {
+    background-color: #FFFFFF;
+    border: 1px solid #D9DEE8;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 5px 20px rgba(11, 19, 43, 0.07);
+
+    h1 {
+        color: v.$color-navbar;
+        font-size: 2.3rem;
+        font-weight: 800;
+        margin: 15px 0 30px;
+    }
+}
+
+.etiqueta-beneficio {
+    display: inline-block;
+    background-color: #E8ECF3;
+    color: v.$color-navbar;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.descripcion-detalle-publico {
+    h2 {
+        color: v.$color-navbar;
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+
+    p {
+        color: #59636D;
+        line-height: 1.7;
+    }
+}
+
+.fechas-detalle-publico {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    border-top: 1px solid #D9DEE8;
+    border-bottom: 1px solid #D9DEE8;
+    padding: 22px 0;
+    margin: 25px 0;
+
+    strong {
+        color: v.$color-navbar;
+    }
+
+    p {
+        color: #59636D;
+        margin: 7px 0 0;
+    }
+}
+
+.aviso-solicitud {
+    background-color: #F2F4F8;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 30px;
+
+    h2 {
+        color: v.$color-navbar;
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+
+    p {
+        color: #59636D;
+    }
+}
+
+.btn-detalle-principal,
+.btn-detalle-secundario {
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-detalle-principal {
+    background-color: v.$color-navbar;
+    color: white;
+
+    &:hover {
+        background-color: #1C2B4A;
+        color: white;
+    }
+}
+
+.btn-detalle-secundario {
+    background-color: white;
+    color: v.$color-navbar;
+    border: 1px solid #D9DEE8;
+
+    &:hover {
+        background-color: #E8ECF3;
+        color: v.$color-navbar;
+    }
+}
+
+@media (max-width: 576px) {
+    .panel-detalle-publico {
+        padding: 25px 20px;
+    }
+
+    .panel-detalle-publico h1 {
+        font-size: 1.8rem;
+    }
+}
+
+// Sección sobre nosotros
+.seccion-nosotros {
+    padding: 80px 0;
+    background-color: #E8ECF3;
+
+    h2 {
+        color: v.$color-navbar;
+        font-size: 2.3rem;
+        font-weight: 800;
+        margin: 15px 0 25px;
+    }
+
+    p {
+        color: #59636D;
+        line-height: 1.8;
+    }
+}
+
+.etiqueta-nosotros {
+    color: v.$color-navbar;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.panel-nosotros {
+    background-color: white;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #D9DEE8;
+
+    h3 {
+        color: v.$color-navbar;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+}
+
+.item-nosotros {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+
+    span {
+        min-width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: v.$color-navbar;
+        color: white;
+        border-radius: 10px;
+        font-weight: 700;
+    }
+
+    p {
+        margin: 0;
+    }
+}
+
+// Preguntas frecuentes
+.seccion-preguntas {
+    padding: 75px 0;
+    background-color: #F2F4F8;
+}
+
+#preguntasFrecuentes {
+    max-width: 850px;
+    margin: 0 auto;
+
+    .accordion-item {
+        border: 1px solid #D9DEE8;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 12px;
+    }
+
+    .accordion-button {
+        color: v.$color-navbar;
+        font-weight: 600;
+        background-color: white;
+        box-shadow: none;
+
+        &:not(.collapsed) {
+            background-color: #E8ECF3;
+            color: v.$color-navbar;
+        }
+
+        &:focus {
+            box-shadow: none;
+        }
+    }
+
+    .accordion-body {
+        color: #59636D;
+        line-height: 1.7;
+    }
+}
+
+.footer-principal {
+    background-color: #FFFFFF;
+    color: v.$color-navbar;
+    padding: 65px 0 20px;
+    margin-top: 50px;
+    border-top: 1px solid #D9DEE8;
+
+    h5 {
+        color: v.$color-navbar;
+        font-weight: 700;
+        margin-bottom: 22px;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            margin-bottom: 13px;
+        }
+
+        a {
+            color: #747D89;
+            text-decoration: none;
+            transition: color 0.2s;
+
+            &:hover {
+                color: v.$color-navbar;
+            }
+        }
+    }
+
+    hr {
+        border-color: #D9DEE8;
+        margin: 45px 0 25px;
+    }
+}
+
+.footer-logo {
+    color: v.$color-navbar;
+    font-size: 1.7rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.footer-descripcion {
+    color: #747D89;
+    line-height: 1.7;
+    max-width: 320px;
+    margin-bottom: 20px;
+}
+
+.footer-email {
+    display: inline-block;
+    color: v.$color-navbar;
+    font-weight: 700;
+    text-decoration: none;
+    margin-bottom: 18px;
+}
+
+.footer-redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    a {
+        background-color: v.$color-navbar;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 7px;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: #1C2B4A;
+            color: white;
+        }
+    }
+}
+
+.footer-inferior {
+    text-align: center;
+
+    p {
+        color: #747D89;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+}

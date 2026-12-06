@@ -16,6 +16,8 @@ if($_SESSION["rol"]!="admin" && $_SESSION["rol"]!="vendedor"){
 
 require_once "../conexion.php";
 
+require_once "../includes/navbar.php";
+
 if (!isset($_POST["idventa"])) {
     die("Venta no encontrado.");
 }
@@ -57,6 +59,7 @@ $productos = $stmt->get_result();
 <title>Detalle Venta</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/sistema-beneficios/assets/sass/main.css">
 
 </head>
 
@@ -105,19 +108,27 @@ $productos = $stmt->get_result();
             <?php } ?>
 
         </div>
-    <div class="card-footer">
-        <?php
+        <div class="card-footer">
 
-    if($_SESSION["rol"]=="admin"){
-        $volver="listado_ventas.php";
-    }else{
-        $volver="../vendedor/mis_ventas.php";
-    }
+            <?php
+            if ($_SESSION["rol"] == "admin") {
+                $volver = "listado_ventas.php";
+            } else {
+                $volver = "../vendedor/mis_ventas.php";
+            }
+            ?>
 
-    ?>
+            <a href="<?php echo $volver; ?>" class="btn btn-primary">
+                Volver
+            </a>
 
-    <a href="<?php echo $volver; ?>" class="btn btn-primary">
-        Volver
-    </a>
+        </div>
+
+    </div> <!-- Cierre de card -->
+
+</div> <!-- Cierre de container -->
+
+<?php require_once __DIR__ . "/../includes/footer/footer.php"; ?>
+
 </body>
 </html>

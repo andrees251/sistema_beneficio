@@ -1,0 +1,96 @@
+@use "../abstract/variables" as v;
+
+.panel-vendedor {
+    width: 90%;
+    max-width: 1200px;
+    margin: 55px auto;
+}
+
+.bienvenida-vendedor {
+    background-color: #FFFFFF;
+    padding: 40px;
+    border-radius: 14px;
+    margin-bottom: 35px;
+    border: 1px solid #D9DEE8;
+
+    h1 {
+        color: v.$color-navbar;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    h4 {
+        color: #59636D;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: #747D89;
+        margin-bottom: 0;
+    }
+}
+
+.acciones-vendedor {
+    margin-bottom: 35px;
+
+    h2 {
+        color: v.$color-navbar;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+}
+
+.tarjeta-vendedor {
+    background-color: #FFFFFF;
+    border: 1px solid #D9DEE8;
+    border-radius: 14px;
+    transition: 0.2s;
+
+    .card-body {
+        padding: 30px;
+    }
+
+    h3 {
+        color: v.$color-navbar;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: #59636D;
+        min-height: 50px;
+    }
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(11, 19, 43, 0.10);
+    }
+}
+
+.btn-vendedor {
+    background-color: v.$color-navbar;
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 20px;
+
+    &:hover {
+        background-color: #1C2B4A;
+        color: #FFFFFF;
+    }
+}
+
+.informacion-vendedor {
+    background-color: #E8ECF3;
+    padding: 25px 30px;
+    border-radius: 12px;
+
+    h3 {
+        color: v.$color-navbar;
+        font-weight: 700;
+    }
+
+    p {
+        color: #59636D;
+        margin-bottom: 0;
+    }
+}

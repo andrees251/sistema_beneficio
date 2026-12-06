@@ -13,6 +13,8 @@ if($_SESSION["rol"]!="admin"){
 
 require_once "../conexion.php";
 
+require_once "../includes/navbar.php";
+
 $sql = "SELECT h.historial_id, h.fecha_inscripto, h.estado, u.nombre, u.apellido, b.nombre AS beneficio FROM historial h INNER JOIN usuarios u ON h.usuario_id = u.idusuario INNER JOIN beneficio b ON h.beneficio_id = b.idbeneficio ORDER BY h.fecha_inscripto DESC";
 
 $stmt = $conex->prepare($sql);
@@ -31,8 +33,17 @@ $resultado = $stmt->get_result();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/sistema-beneficios/assets/sass/main.css">
 </head>
 <body>
+
+  <div class="container text-center ">
+    <div class="text-center my-5">
+      <h2>Solicitudes a beneficios</h2>
+    </div>
+  <section class="contenedor-tabla">
+
+  
 
     <table class="table table-striped">
 
@@ -99,12 +110,8 @@ $resultado = $stmt->get_result();
         </tbody>
 
     </table>
-
-    <div class="col-11 d-flex justify-content-end">
-
-        <a href="../admin/inicio_admin.php" class="btn btn-primary">Volver</a>
-
+    </section>
     </div>
-
+<?php require_once __DIR__ . "/../includes/footer/footer.php"; ?>
 </body>
 </html>

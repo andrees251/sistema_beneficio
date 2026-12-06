@@ -1,151 +1,199 @@
+
 <?php
 
 session_start();
 
-if(!isset($_SESSION["idusuario"])){
+if (!isset($_SESSION["idusuario"])) {
     header("Location: ../login/login.php");
     exit;
 }
 
-if($_SESSION["rol"]!="admin"){
+if ($_SESSION["rol"] != "admin") {
     header("Location: ../login/login.php");
     exit;
 }
 
 require_once "../conexion.php";
 
+// Estadísticas del sistema
+
+$totalBeneficios = 0;
+$totalUsuarios = 0;
+$totalProductos = 0;
+$totalVentas = 0;
+
+// Beneficios activos
+$resultado = $conex->query(
+    "SELECT COUNT(*) AS total FROM beneficio WHERE estado = 1"
+);
+
+if ($resultado) {
+    $totalBeneficios = $resultado->fetch_assoc()["total"];
+}
+
+// Usuarios registrados
+$resultado = $conex->query(
+    "SELECT COUNT(*) AS total FROM usuarios"
+);
+
+if ($resultado) {
+    $totalUsuarios = $resultado->fetch_assoc()["total"];
+}
+
+// Productos registrados
+$resultado = $conex->query(
+    "SELECT COUNT(*) AS total FROM productos"
+);
+
+if ($resultado) {
+    $totalProductos = $resultado->fetch_assoc()["total"];
+}
+
+// Ventas realizadas
+$resultado = $conex->query(
+    "SELECT COUNT(*) AS total FROM venta"
+);
+
+if ($resultado) {
+    $totalVentas = $resultado->fetch_assoc()["total"];
+}
+
 ?>
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Panel Administrador</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/sistema-beneficios/assets/sass/main.css">
+
 </head>
-<body class="bg-light">
 
-<div class="container mt-5">
+<body>
 
-    <h1 class="text-center mb-5">Panel de Administrador</h1>
+    <?php require_once "../includes/navbar.php"; ?>
 
-    <h5 class="text-center mb-4">Bienvenido,<?php echo $_SESSION["nombre"] . " " . $_SESSION["apellido"]; ?></h5>
+    <main class="panel-administrador">
 
-    <div class="row g-4">
+        <section class="bienvenida-admin container">
 
-        <div class="col-md-4">
+            <div>
+                <span class="etiqueta-admin">PANEL DE CONTROL</span>
 
-            <div class="card shadow">
+                <h1>
+                    ¡Bienvenido,
+                    <?php echo htmlspecialchars($_SESSION["nombre"]); ?>!
+                </h1>
 
-                <div class="card-body text-center">
+                <p>
+                    Desde aquí podés supervisar y administrar
+                    las diferentes áreas del sistema.
+                </p>
+            </div>
 
-                    <h4>Beneficios</h4>
+        </section>
 
-                    <p>
-                        Administrar beneficios del sistema.
-                    </p>
+        <section class="estadisticas-admin container">
 
-                    <a href="../beneficios/listado_beneficios.php" class="btn btn-primary">Ir</a>
+            <div class="encabezado-admin">
+                <h2>Resumen general</h2>
+                <p>Información actual del sistema.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="tarjeta-admin">
+
+                        <span class="icono-admin">Beneficios</span>
+
+                        <p>Beneficios activos</p>
+
+                        <h3><?php echo $totalBeneficios; ?></h3>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="tarjeta-admin">
+
+                        <span class="icono-admin">Usuarios</span>
+
+                        <p>Usuarios registrados</p>
+
+                        <h3><?php echo $totalUsuarios; ?></h3>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="tarjeta-admin">
+
+                        <span class="icono-admin">Productos</span>
+
+                        <p>Productos registrados</p>
+
+                        <h3><?php echo $totalProductos; ?></h3>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="tarjeta-admin">
+
+                        <span class="icono-admin">Ventas</span>
+
+                        <p>Ventas registradas</p>
+
+                        <h3><?php echo $totalVentas; ?></h3>
+
+                    </div>
 
                 </div>
 
             </div>
 
-        </div>
+        </section>
 
-        <div class="col-md-4">
+        <section class="informacion-admin container">
 
-            <div class="card shadow">
+            <div class="panel-informacion-admin">
 
-                <div class="card-body text-center">
+                <h2>Administración del sistema</h2>
 
-                    <h4>Usuarios</h4>
+                <p>
+                    Utilizá las opciones del menú superior para gestionar
+                    los beneficios, usuarios, productos, solicitudes y ventas.
+                </p>
 
-                    <p>Gestionar usuarios registrados.</p>
-
-                    <a href="../usuarios/gestionar_usuarios.php" class="btn btn-success">Ir</a>
-
-                </div>
-
-            </div>
-
-        </div>
-        <div class="col-md-4">
-
-            <div class="card shadow">
-
-                <div class="card-body text-center">
-
-                    <h4>Productos</h4>
-
-                    <p>Listar los productos.</p>
-
-                    <a href="../productos/listado_productos.php" class="btn btn-success">Ir</a>
-
-                </div>
+                <p>
+                    Recordá revisar periódicamente las solicitudes
+                    pendientes y mantener actualizada la información.
+                </p>
 
             </div>
 
-        </div>
+        </section>
 
-        <div class="col-md-4">
+    </main>
 
-            <div class="card shadow">
+    <?php require_once __DIR__ . "/../includes/footer/footer.php"; ?>
 
-                <div class="card-body text-center">
-
-                    <h4>Solicitudes</h4>
-
-                    <p>Consultar Solicitudes a beneficios.</p>
-
-                    <a href="../historial/index.php" class="btn btn-warning">Ir</a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-md-4">
-
-            <div class="card shadow">
-
-                <div class="card-body text-center">
-
-                    <h4>Ventas</h4>
-
-                    <p>Administrar ventas realizadas.</p>
-
-                    <a href="../ventas/listado_ventas.php" class="btn btn-info">Ir</a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-md-4">
-
-            <div class="card shadow">
-
-                <div class="card-body text-center">
-
-                    <h4>Cerrar sesión</h4>
-
-                    <p>Salir del sistema.</p>
-
-                    <a href="../login/cerrar_sesion.php" class="btn btn-danger">Salir</a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

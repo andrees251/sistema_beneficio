@@ -13,6 +13,8 @@ if($_SESSION["rol"] != "vendedor"){
 
 require_once "../conexion.php";
 
+require_once "../includes/navbar.php";
+
 $sql = "SELECT * FROM productos WHERE stock_actual > 0 ORDER BY nombre_prod";
 
 $stmt = $conex->prepare($sql);
@@ -29,6 +31,7 @@ $resultado = $stmt->get_result();
     <meta charset="UTF-8">
     <title>Nueva Venta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/sistema-beneficios/assets/sass/main.css">
 </head>
 
 <body>
@@ -36,7 +39,7 @@ $resultado = $stmt->get_result();
 <div class="container mt-5 col-md-6">
 
     <h2>Nueva Venta</h2>
-
+<section class="contenedor-formulario">
     <form action="guardar_venta.php" method="post">
 
         <div class="mb-3">
@@ -73,8 +76,10 @@ $resultado = $stmt->get_result();
         </a>
 
     </form>
-
+</section>
 </div>
+
+<?php require_once __DIR__ . "/../includes/footer/footer.php"; ?>
 
 </body>
 </html>

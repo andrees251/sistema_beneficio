@@ -14,6 +14,9 @@ if($_SESSION["rol"] != "admin" && $_SESSION["rol"] != "vendedor"){
 }
 
 require_once "../conexion.php";
+
+require_once "../includes/navbar.php";
+
 $sql="select * from beneficio order by idbeneficio";
 $stmt=$conex->prepare($sql);
 if($stmt->execute()){
@@ -30,6 +33,7 @@ if($stmt->execute()){
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="/sistema-beneficios/assets/sass/main.css">
     <title>Inicio</title>
 </head>
 <body>
@@ -46,9 +50,9 @@ if($stmt->execute()){
     <a href="agregar.php" class="btn btn-primary">Agregar</a>
 
   </div>
-  <section>
+  <section class="contenedor-tabla">
 
-<table class="table table-striped">
+<table class="table table-striped tabla">
   <thead>
     <tr>
       <th scope="col">Codigo Beneficio</th>
@@ -57,6 +61,7 @@ if($stmt->execute()){
       <th scope="col">Fecha de Fin</th>
       <th scope="col">Estado</th>
       <th scope="col">Descripción</th>
+      <th scope="col">Acciones</th>
     </tr>
   </thead>
   <tbody>
@@ -107,13 +112,6 @@ if($stmt->execute()){
 
   </tbody>
 </table>
-
-  <div class="col-11 d-flex justify-content-end">
-
-    <a href="../admin/inicio_admin.php" class="btn btn-primary">Volver</a>
-
-  </div>
-
    
   </section>
   
@@ -121,7 +119,7 @@ if($stmt->execute()){
 
    
    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-
+<?php require_once __DIR__ . "/../includes/footer/footer.php"; ?>
 </body>
 
 </html>
